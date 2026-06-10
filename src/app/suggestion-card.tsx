@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, useOptimistic, useTransition } from "react";
+import { useState, useEffect, useOptimistic, useTransition } from "react";
 import { Suggestion } from "@/lib/supabase";
 import { updateStatus } from "./actions";
 
 const statusOptions = ["pending", "in_progress", "accepted", "declined"] as const;
 
-const statusColors: Record<string, string> = {
+const statusStyles: Record<string, string> = {
   pending: "bg-yellow-100 text-yellow-800",
-  in_progress: "bg-blue-100 text-blue-800",
-  accepted: "bg-green-100 text-green-800",
-  declined: "bg-red-100 text-red-800",
+  in_progress: "bg-blue-600 text-white",
+  accepted: "bg-green-600 text-white",
+  declined: "bg-red-600 text-white",
 };
 
 const statusLabels: Record<string, string> = {
@@ -30,6 +30,12 @@ const typeLabels: Record<string, string> = {
   component_request: "Component",
   token_style_request: "Token / Style",
   other: "Other",
+};
+
+const borderColors: Record<string, string> = {
+  component_request: "border-l-blue-500",
+  token_style_request: "border-l-orange-500",
+  other: "border-l-gray-400",
 };
 
 function relativeTime(dateStr: string): string {
@@ -57,6 +63,40 @@ function FigmaIcon() {
   );
 }
 
+function Avatar({ name }: { name: string }) {
+  const letter = (name || "A").charAt(0).toUpperCase();
+  return (
+    <div className="flex h-7 w-7 items-center justify-center rounded-full bg-purple-100 text-xs font-semibold text-purple-700">
+      {letter}
+    </div>
+  );
+}
+
+function ComponentPreview({ fileKey, nodeId }: { fileKey: string; nodeId: string }) {
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch(`/api/figma-preview?fileKey=${encodeURIComponent(fileKey)}&nodeId=${encodeURIComponent(nodeId)}`)
+      .then((res) => res.ok ? res.json() : null)
+      .then((data) => { if (data?.url) setImageUrl(data.url); })
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, [fileKey, nodeId]);
+
+  if (!loading && !imageUrl) return null;
+
+  return (
+    <div className="mb-3 overflow-hidden rounded-lg border border-gray-100 bg-gray-50">
+      {loading ? (
+        <div className="h-40 animate-pulse bg-gray-100" />
+      ) : (
+        <img src={imageUrl!} alt="Component preview" className="h-40 w-full object-contain p-3" />
+      )}
+    </div>
+  );
+}
+
 export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
   const [expanded, setExpanded] = useState(false);
   const [isPending, startTransition] = useTransition();
@@ -67,75 +107,87 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
       ? `https://www.figma.com/file/${suggestion.figma_file_key}?node-id=${suggestion.component_node_id}`
       : null;
 
-  function handleStatusChange(e: React.ChangeEvent<HTMLSelectElement>) {
-    const newStatus = e.target.value as Suggestion["status"];
+  function handleStatusChange(newStatus: Suggestion["status"]) {
     startTransition(async () => {
       setOptimisticStatus(newStatus);
       await updateStatus(suggestion.id, newStatus);
     });
   }
 
+  const submitterName = suggestion.submitter_name ?? "Anonymous";
+
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+    <div className={`rounded-xl border border-gray-200 border-l-4 ${borderColors[suggestion.type]} bg-white p-5 shadow-md`}>
       <div className="flex flex-wrap items-center gap-2">
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${typeColors[suggestion.type]}`}>
           {typeLabels[suggestion.type]}
         </span>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColors[optimisticStatus]}`}>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusStyles[optimisticStatus]}`}>
           {statusLabels[optimisticStatus]}
         </span>
         {suggestion.component_name && (
-          <span className="inline-flex items-center gap-1 rounded bg-purple-50 px-2 py-0.5 text-xs text-purple-700">
-            🔗 {suggestion.component_name}
+          <span className="rounded bg-purple-50 px-2 py-0.5 text-xs font-medium text-purple-700">
+            {suggestion.component_name}
           </span>
+        )}
+        {figmaUrl && (
+          <a
+            href={figmaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-md border border-purple-300 px-3 py-1 text-xs font-medium text-purple-700 transition hover:bg-purple-50"
+          >
+            <FigmaIcon />
+            Open in Figma →
+          </a>
         )}
       </div>
 
-      <h2 className="mt-3 font-semibold">{suggestion.title}</h2>
+      {suggestion.figma_file_key && suggestion.component_node_id && (
+        <ComponentPreview fileKey={suggestion.figma_file_key} nodeId={suggestion.component_node_id} />
+      )}
 
-      <div className="mt-2 text-sm text-gray-600">
+      <h2 className="mt-3 text-lg font-bold">{suggestion.title}</h2>
+
+      <div className="mt-2 text-sm text-gray-500">
         <p className={expanded ? "" : "line-clamp-3"}>{suggestion.description}</p>
         {suggestion.description.length > 150 && (
           <button
             onClick={() => setExpanded(!expanded)}
-            className="mt-1 text-xs font-medium text-blue-600 hover:underline"
+            className="mt-1 text-xs font-medium text-purple-600 hover:underline"
           >
             {expanded ? "Show less" : "Show more"}
           </button>
         )}
       </div>
 
-      {figmaUrl && (
-        <a
-          href={figmaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-gray-200 px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-purple-300 hover:text-purple-700"
-        >
-          <FigmaIcon />
-          Open in Figma
-        </a>
-      )}
-
-      <div className="mt-4 flex items-center justify-between">
-        <div className="flex items-center gap-3 text-xs text-gray-500">
-          <span>{suggestion.submitter_name ?? "Anonymous"}</span>
-          <span>&middot;</span>
-          <span>{relativeTime(suggestion.created_at)}</span>
+      <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
+        <div className="flex items-center gap-2.5">
+          <Avatar name={submitterName} />
+          <div className="flex items-center gap-2 text-xs text-gray-500">
+            <span className="font-medium text-gray-700">{submitterName}</span>
+            <span>&middot;</span>
+            <span>{relativeTime(suggestion.created_at)}</span>
+          </div>
         </div>
 
-        <select
-          value={optimisticStatus}
-          onChange={handleStatusChange}
-          disabled={isPending}
-          className="rounded border border-gray-300 px-2 py-1 text-xs disabled:opacity-50"
-        >
-          {statusOptions.map((opt) => (
-            <option key={opt} value={opt}>
-              {statusLabels[opt]}
-            </option>
-          ))}
-        </select>
+        <div className="relative">
+          <select
+            value={optimisticStatus}
+            onChange={(e) => handleStatusChange(e.target.value as Suggestion["status"])}
+            disabled={isPending}
+            className={`appearance-none rounded-full px-3 py-1 pr-7 text-xs font-medium transition disabled:opacity-50 ${statusStyles[optimisticStatus]} cursor-pointer`}
+          >
+            {statusOptions.map((opt) => (
+              <option key={opt} value={opt}>
+                {statusLabels[opt]}
+              </option>
+            ))}
+          </select>
+          <svg className="pointer-events-none absolute right-2 top-1/2 h-3 w-3 -translate-y-1/2 opacity-70" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+          </svg>
+        </div>
       </div>
     </div>
   );
