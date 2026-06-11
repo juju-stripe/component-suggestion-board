@@ -6,6 +6,7 @@ export type Suggestion = {
   component_name: string | null;
   component_node_id: string | null;
   figma_file_key: string | null;
+  preview_image_url: string | null;
   title: string;
   description: string;
   submitter_name: string | null;
