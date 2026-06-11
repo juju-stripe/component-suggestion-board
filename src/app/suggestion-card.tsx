@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, useOptimistic, useTransition } from "react";
 import { Suggestion } from "@/lib/supabase";
-import { updateStatus } from "./actions";
+import { updateStatus, deleteSuggestion } from "./actions";
 
 const statusOptions = ["pending", "in_progress", "accepted", "declined"] as const;
 
@@ -123,8 +123,19 @@ function StatusDropdown({
 
 export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
   const [expanded, setExpanded] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const [isPending, startTransition] = useTransition();
   const [optimisticStatus, setOptimisticStatus] = useOptimistic(suggestion.status);
+
+  function handleDelete() {
+    if (!confirmDelete) {
+      setConfirmDelete(true);
+      return;
+    }
+    startTransition(async () => {
+      await deleteSuggestion(suggestion.id);
+    });
+  }
 
   const figmaUrl =
     suggestion.figma_file_key && suggestion.component_node_id
@@ -206,11 +217,25 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
           </div>
         </div>
 
-        <StatusDropdown
-          status={optimisticStatus}
-          onChange={handleStatusChange}
-          disabled={isPending}
-        />
+        <div className="flex items-center gap-2">
+          <StatusDropdown
+            status={optimisticStatus}
+            onChange={handleStatusChange}
+            disabled={isPending}
+          />
+          <button
+            onClick={handleDelete}
+            onBlur={() => setConfirmDelete(false)}
+            disabled={isPending}
+            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition disabled:opacity-50 ${
+              confirmDelete
+                ? "bg-red-600 text-white hover:bg-red-700"
+                : "text-gray-400 hover:bg-red-50 hover:text-red-600"
+            }`}
+          >
+            {confirmDelete ? "Confirm?" : "Delete"}
+          </button>
+        </div>
       </div>
     </div>
   );
