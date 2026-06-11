@@ -37,8 +37,8 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen">
-      <aside className="fixed left-0 top-0 z-50 flex h-screen w-16 flex-col items-center bg-[#111111] py-6">
-        <div className="mb-8 flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 text-xs font-black text-white">
+      <aside className="fixed left-0 top-0 z-50 flex h-screen w-16 flex-col items-center bg-stripe-navy py-6">
+        <div className="mb-8 flex h-8 w-8 items-center justify-center rounded-lg bg-blurple-500 text-xs font-black text-white">
           CS
         </div>
 
@@ -50,21 +50,21 @@ export function AppShell({
               className={`relative flex h-10 w-10 items-center justify-center rounded-xl transition-all ${
                 view === id
                   ? "bg-white/10 text-white"
-                  : "text-gray-500 hover:text-gray-300"
+                  : "text-white/40 hover:text-white/70"
               }`}
             >
               {view === id && (
-                <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#C8F135]" />
+                <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-blurple-400" />
               )}
               <Icon size={20} />
             </button>
           ))}
-          <button className="flex h-10 w-10 items-center justify-center rounded-xl text-gray-500 hover:text-gray-300 transition-all">
+          <button className="flex h-10 w-10 items-center justify-center rounded-xl text-white/40 hover:text-white/70 transition-all">
             <Settings size={20} />
           </button>
         </nav>
 
-        <div className="mt-auto flex h-8 w-8 items-center justify-center rounded-full bg-purple-600 text-[10px] font-bold text-white">
+        <div className="mt-auto flex h-8 w-8 items-center justify-center rounded-full bg-blurple-500 text-[10px] font-bold text-white">
           U
         </div>
       </aside>

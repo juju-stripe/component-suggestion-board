@@ -13,8 +13,8 @@ type Stats = {
 
 const statusColors: Record<string, string> = {
   pending: "bg-yellow-400",
-  in_progress: "bg-blue-500",
-  accepted: "bg-green-500",
+  in_progress: "bg-blurple-500",
+  accepted: "bg-stripe-green",
   declined: "bg-red-400",
 };
 
@@ -55,35 +55,35 @@ export function Dashboard({ stats, recent }: { stats: Stats; recent: Suggestion[
   return (
     <div className="mx-auto max-w-[1100px]">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold tracking-tight">Component Suggestions</h1>
-        <p className="mt-1 text-sm text-gray-500">Design System Feedback</p>
+        <h1 className="text-3xl font-bold tracking-tight text-stripe-navy">Component Suggestions</h1>
+        <p className="mt-1 text-sm text-stripe-slate">Design System Feedback</p>
       </div>
 
       <div className="grid grid-cols-4 gap-4">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">Total</p>
-          <p className="mt-2 text-5xl font-black tracking-tight">{stats.total}</p>
-          <p className="mt-1 text-xs text-gray-400">Suggestions</p>
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+          <p className="text-sm font-medium text-stripe-slate">Total</p>
+          <p className="mt-2 text-5xl font-black tracking-tight text-stripe-navy">{stats.total}</p>
+          <p className="mt-1 text-xs text-stripe-slate/60">Suggestions</p>
         </div>
-        <div className="rounded-2xl bg-[#C8F135] p-6 shadow-sm">
-          <p className="text-sm font-medium text-gray-800">Pending</p>
-          <p className="mt-2 text-5xl font-black tracking-tight text-gray-900">{stats.pending}</p>
-          <p className="mt-1 text-xs text-gray-700">Requests</p>
+        <div className="rounded-2xl bg-blurple-500 p-6 shadow-sm">
+          <p className="text-sm font-medium text-blurple-200">Pending</p>
+          <p className="mt-2 text-5xl font-black tracking-tight text-white">{stats.pending}</p>
+          <p className="mt-1 text-xs text-blurple-200">Requests</p>
         </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">Accepted</p>
-          <p className="mt-2 text-5xl font-black tracking-tight">{stats.accepted}</p>
-          <p className="mt-1 text-xs text-gray-400">&nbsp;</p>
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+          <p className="text-sm font-medium text-stripe-slate">Accepted</p>
+          <p className="mt-2 text-5xl font-black tracking-tight text-stripe-navy">{stats.accepted}</p>
+          <p className="mt-1 text-xs text-stripe-slate/60">&nbsp;</p>
         </div>
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <p className="text-sm font-medium text-gray-500">This Week</p>
-          <p className="mt-2 text-5xl font-black tracking-tight">{stats.thisWeek}</p>
-          <p className="mt-1 text-xs text-gray-400">New</p>
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
+          <p className="text-sm font-medium text-stripe-slate">This Week</p>
+          <p className="mt-2 text-5xl font-black tracking-tight text-stripe-navy">{stats.thisWeek}</p>
+          <p className="mt-1 text-xs text-stripe-slate/60">New</p>
         </div>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-4">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
           <h3 className="mb-4 text-sm font-semibold text-gray-700">Breakdown by Type</h3>
           <div className="space-y-3">
             {(Object.entries(stats.byType) as [string, number][]).map(([type, count]) => (
@@ -94,7 +94,7 @@ export function Dashboard({ stats, recent }: { stats: Stats; recent: Suggestion[
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-gray-100">
                   <div
-                    className="h-full rounded-full bg-[#C8F135] transition-all"
+                    className="h-full rounded-full bg-blurple-500 transition-all"
                     style={{ width: `${(count / maxTypeCount) * 100}%` }}
                   />
                 </div>
@@ -103,7 +103,7 @@ export function Dashboard({ stats, recent }: { stats: Stats; recent: Suggestion[
           </div>
         </div>
 
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
           <h3 className="mb-4 text-sm font-semibold text-gray-700">Recent Activity</h3>
           <div className="space-y-3">
             {recent.length === 0 ? (
@@ -124,7 +124,7 @@ export function Dashboard({ stats, recent }: { stats: Stats; recent: Suggestion[
       </div>
 
       <div className="mt-4">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
+        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-gray-100">
           <h3 className="mb-4 text-sm font-semibold text-gray-700">Status Breakdown</h3>
           {totalStatus > 0 ? (
             <>

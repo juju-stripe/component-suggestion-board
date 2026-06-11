@@ -8,15 +8,15 @@ const statusOptions = ["pending", "in_progress", "accepted", "declined"] as cons
 
 const statusStyles: Record<string, string> = {
   pending: "bg-yellow-100 text-yellow-800",
-  in_progress: "bg-blue-100 text-blue-700",
-  accepted: "bg-green-100 text-green-700",
+  in_progress: "bg-blurple-100 text-blurple-700",
+  accepted: "bg-emerald-100 text-emerald-700",
   declined: "bg-red-100 text-red-700",
 };
 
 const statusDotColors: Record<string, string> = {
   pending: "bg-yellow-400",
-  in_progress: "bg-blue-500",
-  accepted: "bg-green-500",
+  in_progress: "bg-blurple-500",
+  accepted: "bg-emerald-500",
   declined: "bg-red-400",
 };
 
@@ -162,7 +162,7 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
           {statusLabels[optimisticStatus]}
         </span>
         {suggestion.component_name && (
-          <span className="rounded-md bg-purple-50 px-2 py-0.5 text-[11px] font-medium text-purple-700">
+          <span className="rounded-md bg-blurple-50 px-2 py-0.5 text-[11px] font-medium text-blurple-600">
             {suggestion.component_name}
           </span>
         )}
@@ -171,7 +171,7 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
             href={figmaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-purple-200 px-3 py-1 text-[11px] font-medium text-purple-700 transition hover:bg-purple-50"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-blurple-200 px-3 py-1 text-[11px] font-medium text-blurple-600 transition hover:bg-blurple-50"
           >
             <FigmaIcon />
             Open in Figma →
@@ -198,7 +198,7 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
         {suggestion.description.length > 150 && (
           <button
             onClick={() => setExpanded(!expanded)}
-            className="mt-1 text-xs font-medium text-purple-600 hover:underline"
+            className="mt-1 text-xs font-medium text-blurple-500 hover:underline"
           >
             {expanded ? "Show less" : "Show more"}
           </button>
@@ -207,7 +207,7 @@ export function SuggestionCard({ suggestion }: { suggestion: Suggestion }) {
 
       <div className="mt-4 flex items-center justify-between border-t border-gray-100 pt-3">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-purple-100 text-[11px] font-semibold text-purple-700">
+          <div className="flex h-7 w-7 items-center justify-center rounded-full bg-blurple-100 text-[11px] font-semibold text-blurple-600">
             {letter}
           </div>
           <div className="flex items-center gap-2 text-xs text-gray-500">

@@ -58,7 +58,7 @@ export function SuggestionsList({
               onClick={() => update("type", t.value)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                 currentType === t.value
-                  ? "bg-[#111111] text-white"
+                  ? "bg-blurple-500 text-white"
                   : "bg-white text-gray-600 shadow-sm hover:bg-gray-50"
               }`}
             >
@@ -74,7 +74,7 @@ export function SuggestionsList({
               onClick={() => update("status", s.value)}
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                 currentStatus === s.value
-                  ? "bg-[#111111] text-white"
+                  ? "bg-blurple-500 text-white"
                   : "bg-white text-gray-600 shadow-sm hover:bg-gray-50"
               }`}
             >
