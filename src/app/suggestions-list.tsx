@@ -45,7 +45,7 @@ export function SuggestionsList({
   return (
     <div className="mx-auto max-w-[900px]">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Suggestions</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-blurple-500">Suggestions</h1>
         <p className="mt-1 text-sm text-gray-500">{suggestions.length} result{suggestions.length !== 1 && "s"}</p>
       </div>
 
@@ -59,7 +59,7 @@ export function SuggestionsList({
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                 currentType === t.value
                   ? "bg-blurple-500 text-white"
-                  : "bg-white text-gray-600 shadow-sm hover:bg-gray-50"
+                  : "bg-blurple-50 text-blurple-500 hover:bg-blurple-100"
               }`}
             >
               {t.label}
@@ -75,7 +75,7 @@ export function SuggestionsList({
               className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                 currentStatus === s.value
                   ? "bg-blurple-500 text-white"
-                  : "bg-white text-gray-600 shadow-sm hover:bg-gray-50"
+                  : "bg-blurple-50 text-blurple-500 hover:bg-blurple-100"
               }`}
             >
               {s.label}
@@ -85,9 +85,9 @@ export function SuggestionsList({
       </div>
 
       {suggestions.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-white p-16 text-center shadow-sm">
+        <div className="flex flex-col items-center justify-center rounded-xl bg-blurple-50 p-16 text-center">
           <div className="mb-3 text-4xl">📭</div>
-          <p className="text-lg font-semibold text-gray-700">No suggestions found</p>
+          <p className="text-lg font-semibold text-blurple-500">No suggestions found</p>
           <p className="mt-1 text-sm text-gray-400">Try adjusting your filters</p>
         </div>
       ) : (

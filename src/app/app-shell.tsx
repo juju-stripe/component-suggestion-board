@@ -37,7 +37,7 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen">
-      <aside className="fixed left-0 top-0 z-50 flex h-screen w-16 flex-col items-center bg-stripe-navy py-6">
+      <aside className="fixed left-0 top-0 z-50 flex h-screen w-16 flex-col items-center bg-blurple-900 py-6">
         <div className="mb-8 flex h-8 w-8 items-center justify-center rounded-lg bg-blurple-500 text-xs font-black text-white">
           CS
         </div>
